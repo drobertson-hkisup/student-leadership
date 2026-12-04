@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Leadership Discovery Tool - Grade 3</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for friendly, clear typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F4F7FE;
+            color: #1E293B;
+        }
+        .font-heading {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+        .custom-bounce {
+            animation: softBounce 3s infinite ease-in-out;
+        }
+        @keyframes softBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .card-glow:hover {
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.15), 0 8px 10px -6px rgba(99, 102, 241, 0.1);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748B;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 pb-16 antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Top Decorative Banner -->
+    <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white py-3 px-4 shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-2">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl custom-bounce">🌟</span>
+                <div>
+                    <h1 class="font-heading text-xl sm:text-2xl font-bold tracking-wide">Upper Primary Leadership Discovery</h1>
+                    <p class="text-xs sm:text-sm text-indigo-100 font-medium">Grade 3 Leadership Application Companion</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-md text-xs font-semibold">
+                <i class="fa-solid fa-compass text-amber-300"></i>
+                <span>Explore Your Potential</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 py-6 space-y-10">
+
+        <!-- Overall Mission Card -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-indigo-100 shadow-xl relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-32 h-32 bg-amber-100 rounded-full opacity-50 blur-2xl pointer-events-none"></div>
+            <div class="absolute -left-8 -bottom-8 w-32 h-32 bg-indigo-100 rounded-full opacity-50 blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-4">
+                <div class="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-200 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-heart-pulse"></i> Our Leadership Purpose
+                </div>
+
+                <h2 class="font-heading text-2xl sm:text-3xl text-slate-900 font-bold leading-tight">
+                    What does it mean to be a Student Leader?
+                </h2>
+
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+                    As Upper Primary Student Leaders, we focus on helping others and working together to make our school and community better! We always try to do the right thing and keep going even when things get tough. We are caring, kind, and ready to listen. Together, we take action and use our voices to make a positive impact every single day!
+                </p>
+
+                <!-- Step Navigator Tabs -->
+                <div class="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button onclick="scrollToSection('section-qualities')" class="flex items-center justify-between p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 transition text-left group">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-amber-400 text-amber-950 font-bold flex items-center justify-center font-heading text-lg">1</span>
+                            <span class="font-semibold text-slate-800 text-sm">Leader Qualities</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-down text-amber-600 group-hover:translate-y-0.5 transition"></i>
+                    </button>
+
+                    <button onclick="scrollToSection('section-groups')" class="flex items-center justify-between p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition text-left group">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-400 text-emerald-950 font-bold flex items-center justify-center font-heading text-lg">2</span>
+                            <span class="font-semibold text-slate-800 text-sm">Explore 3 Paths</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-down text-emerald-600 group-hover:translate-y-0.5 transition"></i>
+                    </button>
+
+                    <button onclick="scrollToSection('section-match')" class="flex items-center justify-between p-3 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 transition text-left group">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-sky-400 text-sky-950 font-bold flex items-center justify-center font-heading text-lg">3</span>
+                            <span class="font-semibold text-slate-800 text-sm">Find Your Match</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-down text-sky-600 group-hover:translate-y-0.5 transition"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: QUALITIES OF EFFECTIVE LEADERS -->
+        <section id="section-qualities" class="space-y-6 scroll-mt-20">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Step 1</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+                    6 Superpowers of a Great Leader ✨
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Effective leaders aren't just in charge—they help others succeed! Click on each superpower to see how you can show it.
+                </p>
+            </div>
+
+            <!-- Interactive Strength Check Counters -->
+            <div class="bg-indigo-900 text-white p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-lg">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-amber-400 text-indigo-950 flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-base">Your Leadership Profile</h4>
+                        <p class="text-xs text-indigo-200">Tap the badges below to choose your top leadership superpowers!</p>
+                    </div>
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-xl text-center">
+                    <span id="selected-count" class="font-heading text-2xl font-bold text-amber-300">0</span>
+                    <span class="text-xs text-indigo-100 block">Selected</span>
+                </div>
+            </div>
+
+            <!-- Grid of 6 Qualities -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                <!-- Quality 1: Caring & Empathetic -->
+                <div onclick="toggleSuperpower('caring', this)" id="card-caring" class="superpower-card cursor-pointer bg-white rounded-2xl p-5 border-2 border-slate-200 transition-all duration-300 card-glow relative overflow-hidden group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition">
+                            💖
+                        </div>
+                        <span class="select-badge hidden bg-rose-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                            <i class="fa-solid fa-check"></i> Selected
+                        </span>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-slate-900 mt-3">Caring & Empathetic</h3>
+                    <p class="text-xs text-rose-600 font-semibold mb-2">"I care about how others feel."</p>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        You notice when a classmate is sad or left out, and you step in to give a helping hand or kind word.
+                    </p>
+                </div>
+
+                <!-- Quality 2: Integrity -->
+                <div onclick="toggleSuperpower('integrity', this)" id="card-integrity" class="superpower-card cursor-pointer bg-white rounded-2xl p-5 border-2 border-slate-200 transition-all duration-300 card-glow relative overflow-hidden group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition">
+                            🛡️
+                        </div>
+                        <span class="select-badge hidden bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                            <i class="fa-solid fa-check"></i> Selected
+                        </span>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-slate-900 mt-3">Integrity</h3>
+                    <p class="text-xs text-amber-600 font-semibold mb-2">"I do the right thing always."</p>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        You are honest and trustworthy. You follow classroom rules even when teachers or adults aren't looking.
+                    </p>
+                </div>
+
+                <!-- Quality 3: Resilience -->
+                <div onclick="toggleSuperpower('resilience', this)" id="card-resilience" class="superpower-card cursor-pointer bg-white rounded-2xl p-5 border-2 border-slate-200 transition-all duration-300 card-glow relative overflow-hidden group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition">
+                            🌱
+                        </div>
+                        <span class="select-badge hidden bg-indigo-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                            <i class="fa-solid fa-check"></i> Selected
+                        </span>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-slate-900 mt-3">Resilience</h3>
+                    <p class="text-xs text-indigo-600 font-semibold mb-2">"I try again when things are hard."</p>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        If a project doesn't work out the first time, you don't give up! You bounce back with a positive attitude.
+                    </p>
+                </div>
+
+                <!-- Quality 4: Active Listening -->
+                <div onclick="toggleSuperpower('listening', this)" id="card-listening" class="superpower-card cursor-pointer bg-white rounded-2xl p-5 border-2 border-slate-200 transition-all duration-300 card-glow relative overflow-hidden group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition">
+                            👂
+                        </div>
+                        <span class="select-badge hidden bg-purple-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                            <i class="fa-solid fa-check"></i> Selected
+                        </span>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-slate-900 mt-3">Active Listener</h3>
+                    <p class="text-xs text-purple-600 font-semibold mb-2">"I listen with my eyes and heart."</p>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        You give full attention when others speak, without interrupting. You respect everyone's unique thoughts.
+                    </p>
+                </div>
+
+                <!-- Quality 5: Taking Initiative -->
+                <div onclick="toggleSuperpower('initiative', this)" id="card-initiative" class="superpower-card cursor-pointer bg-white rounded-2xl p-5 border-2 border-slate-200 transition-all duration-300 card-glow relative overflow-hidden group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition">
+                            🚀
+                        </div>
+                        <span class="select-badge hidden bg-teal-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                            <i class="fa-solid fa-check"></i> Selected
+                        </span>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-slate-900 mt-3">Taking Initiative</h3>
+                    <p class="text-xs text-teal-600 font-semibold mb-2">"I start helpful things on my own."</p>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        You don't wait to be told to do good! You see a need—like tidying up or helping a friend—and do it.
+                    </p>
+                </div>
+
+                <!-- Quality 6: Student Voice -->
+                <div onclick="toggleSuperpower('voice', this)" id="card-voice" class="superpower-card cursor-pointer bg-white rounded-2xl p-5 border-2 border-slate-200 transition-all duration-300 card-glow relative overflow-hidden group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition">
+                            📢
+                        </div>
+                        <span class="select-badge hidden bg-sky-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                            <i class="fa-solid fa-check"></i> Selected
+                        </span>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-slate-900 mt-3">Using Student Voice</h3>
+                    <p class="text-xs text-sky-600 font-semibold mb-2">"I speak up to make things better."</p>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        You share bright ideas politely and help quieter friends share their ideas so everyone is heard.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 2: EXPLORE THE THREE LEADERSHIP PATHWAYS (UNNAMED GROUPS) -->
+        <section id="section-groups" class="space-y-6 scroll-mt-20">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Step 2</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+                    Explore Your 3 Leadership Paths 🔍
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Read what each special group does and discover where your passion lies!
+                </p>
+            </div>
+
+            <!-- Path Tabs Header -->
+            <div class="flex flex-wrap justify-center gap-2 border-b border-slate-200 pb-2" id="group-tabs">
+                <button onclick="showPath('path1')" id="tab-path1" class="path-tab px-5 py-2.5 rounded-2xl font-heading font-bold text-sm transition flex items-center gap-2 bg-indigo-600 text-white shadow-md">
+                    <span>💡</span> Path A: Creative Fixers & Tool Helpers
+                </button>
+                <button onclick="showPath('path2')" id="tab-path2" class="path-tab px-5 py-2.5 rounded-2xl font-heading font-bold text-sm transition flex items-center gap-2 bg-slate-200 text-slate-700 hover:bg-slate-300">
+                    <span>🌱</span> Path B: Space & Resource Guardians
+                </button>
+                <button onclick="showPath('path3')" id="tab-path3" class="path-tab px-5 py-2.5 rounded-2xl font-heading font-bold text-sm transition flex items-center gap-2 bg-slate-200 text-slate-700 hover:bg-slate-300">
+                    <span>🤝</span> Path C: School Voice & Community Friends
+                </button>
+            </div>
+
+            <!-- Pathway Cards Container -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-slate-200 shadow-xl">
+                
+                <!-- PATH 1: SDLT (Unnamed) -->
+                <div id="path1-content" class="path-content space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-3xl font-bold shadow-inner">
+                                💡
+                            </div>
+                            <div>
+                                <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase">Leadership Option A</span>
+                                <h3 class="font-heading text-2xl font-bold text-slate-900 mt-0.5">The Creative Fixers & Smart Tool Helpers</h3>
+                            </div>
+                        </div>
+                        <button onclick="selectPreferredGroup('Creative Fixers & Smart Tool Helpers')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition shadow flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-heart"></i> Pick This Path
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-indigo-50/60 p-4 rounded-2xl border border-indigo-100">
+                            <h4 class="font-heading font-bold text-indigo-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-bullseye text-indigo-600"></i> What We Do
+                            </h4>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                We learn how to use special learning tools and clever interactive materials. We become expert helpers who teach teachers and classmates how to create, build, and present using exciting modern tools!
+                            </p>
+                        </div>
+
+                        <div class="bg-indigo-50/60 p-4 rounded-2xl border border-indigo-100">
+                            <h4 class="font-heading font-bold text-indigo-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-rocket text-indigo-600"></i> Fun Activities
+                            </h4>
+                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>Testing new learning tools & interactive kits</li>
+                                <li>Helping setup presentation equipment for assemblies</li>
+                                <li>Sharing smart tips for safe and respectful tool use</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-indigo-50/60 p-4 rounded-2xl border border-indigo-100">
+                            <h4 class="font-heading font-bold text-indigo-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-star text-indigo-600"></i> Great If You Love:
+                            </h4>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Solving puzzles, testing out new tools, showing friends how things work, and thinking of clever new solutions!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PATH 2: Green Dragons (Unnamed) -->
+                <div id="path2-content" class="path-content space-y-6 hidden">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl font-bold shadow-inner">
+                                🌱
+                            </div>
+                            <div>
+                                <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase">Leadership Option B</span>
+                                <h3 class="font-heading text-2xl font-bold text-slate-900 mt-0.5">The Space & Resource Guardians</h3>
+                            </div>
+                        </div>
+                        <button onclick="selectPreferredGroup('Space & Resource Guardians')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition shadow flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-heart"></i> Pick This Path
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-100">
+                            <h4 class="font-heading font-bold text-emerald-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-bullseye text-emerald-600"></i> What We Do
+                            </h4>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                We care for our shared school spaces and hands-on living projects! We inspire everyone to respect our school surroundings, save resources, and make our school a healthy, welcoming place for all.
+                            </p>
+                        </div>
+
+                        <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-100">
+                            <h4 class="font-heading font-bold text-emerald-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-seedling text-emerald-600"></i> Fun Activities
+                            </h4>
+                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>Caring for our school's living project spaces</li>
+                                <li>Leading projects that reduce waste and save resources</li>
+                                <li>Teaching classes how to care for our shared surroundings</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-100">
+                            <h4 class="font-heading font-bold text-emerald-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-star text-emerald-600"></i> Great If You Love:
+                            </h4>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Hands-on projects, taking care of living things, saving resources, and helping our school stay clean and sustainable!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PATH 3: Student Council (Unnamed) -->
+                <div id="path3-content" class="path-content space-y-6 hidden">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl font-bold shadow-inner">
+                                🤝
+                            </div>
+                            <div>
+                                <span class="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase">Leadership Option C</span>
+                                <h3 class="font-heading text-2xl font-bold text-slate-900 mt-0.5">The School Voice & Inclusion Champions</h3>
+                            </div>
+                        </div>
+                        <button onclick="selectPreferredGroup('School Voice & Inclusion Champions')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition shadow flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-heart"></i> Pick This Path
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-100">
+                            <h4 class="font-heading font-bold text-amber-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-bullseye text-amber-600"></i> What We Do
+                            </h4>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                We make sure every student feels welcomed, included, and heard! We gather ideas from our classmates and work together to make school life happy for everyone.
+                            </p>
+                        </div>
+
+                        <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-100">
+                            <h4 class="font-heading font-bold text-amber-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-comments text-amber-600"></i> Fun Activities
+                            </h4>
+                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>Collecting ideas from class suggestion boxes</li>
+                                <li>Organizing fun spirit days & events</li>
+                                <li>Welcoming new students and building unity</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-100">
+                            <h4 class="font-heading font-bold text-amber-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-star text-amber-600"></i> Great If You Love:
+                            </h4>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Making new friends, listening to what others have to say, sharing big ideas, and planning fun school activities!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: PATH FINDER QUIZ & REFLECTION HELPER -->
+        <section id="section-match" class="space-y-6 scroll-mt-20">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Step 3</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+                    Find Your Leadership Fit & Prepare Your Application 📝
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Answer these 2 quick questions to build your personalized reflection card!
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-slate-200 shadow-xl space-y-6">
+
+                <!-- Question 1 -->
+                <div class="space-y-3">
+                    <label class="font-heading font-bold text-slate-800 text-base flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-sky-500 text-white text-xs flex items-center justify-center">1</span>
+                        What do you enjoy doing the most at school?
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button type="button" onclick="setAnswer('q1', 'tech')" id="btn-q1-tech" class="quiz-btn p-3 rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 transition text-sm">
+                            💡 Exploring new tools, puzzles & interactive kits
+                        </button>
+                        <button type="button" onclick="setAnswer('q1', 'nature')" id="btn-q1-nature" class="quiz-btn p-3 rounded-2xl border-2 border-slate-200 text-left hover:border-emerald-400 transition text-sm">
+                            🌱 Caring for living spaces & hands-on school projects
+                        </button>
+                        <button type="button" onclick="setAnswer('q1', 'community')" id="btn-q1-community" class="quiz-btn p-3 rounded-2xl border-2 border-slate-200 text-left hover:border-amber-400 transition text-sm">
+                            📣 Talking with friends & organizing activities
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="space-y-3">
+                    <label class="font-heading font-bold text-slate-800 text-base flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-sky-500 text-white text-xs flex items-center justify-center">2</span>
+                        How do you like helping other people?
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button type="button" onclick="setAnswer('q2', 'tech')" id="btn-q2-tech" class="quiz-btn p-3 rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 transition text-sm">
+                            🛠️ Showing them how to fix things or use exciting new tools
+                        </button>
+                        <button type="button" onclick="setAnswer('q2', 'nature')" id="btn-q2-nature" class="quiz-btn p-3 rounded-2xl border-2 border-slate-200 text-left hover:border-emerald-400 transition text-sm">
+                            🧹 Teaching them how to save resources and care for our surroundings
+                        </button>
+                        <button type="button" onclick="setAnswer('q2', 'community')" id="btn-q2-community" class="quiz-btn p-3 rounded-2xl border-2 border-slate-200 text-left hover:border-amber-400 transition text-sm">
+                            💛 Making sure no one feels left out on the playground
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <div class="pt-2">
+                    <button onclick="generateReflectionCard()" class="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-heading font-bold text-base px-8 py-3.5 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Build My Application Reflection Card
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Generated Result Card (Hidden until ready) -->
+            <div id="reflection-card" class="hidden bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 border-2 border-indigo-400 relative">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-indigo-800 pb-4 gap-2">
+                    <div>
+                        <span class="bg-amber-400 text-indigo-950 font-bold text-xs px-3 py-1 rounded-full uppercase">Official Reflection</span>
+                        <h3 class="font-heading text-2xl font-bold text-amber-300 mt-1" id="card-heading-name">My Leadership Reflection Card</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-indigo-300 block">Grade 3 Leader Application</span>
+                        <span class="text-xs font-semibold text-emerald-400">Ideas to inspire your application!</span>
+                    </div>
+                </div>
+
+                <!-- Big Reveal Banner -->
+                <div class="bg-gradient-to-r from-amber-400/20 via-purple-500/20 to-indigo-500/20 border-2 border-amber-300 p-5 rounded-2xl backdrop-blur-sm space-y-2">
+                    <div class="inline-flex items-center gap-2 bg-amber-400 text-slate-950 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider animate-bounce">
+                        <i class="fa-solid fa-gift"></i> Official Group Name Revealed!
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+                        <div>
+                            <p class="text-xs text-indigo-200">The leadership group path you selected is officially called:</p>
+                            <h4 id="card-official-reveal" class="font-heading text-2xl sm:text-3xl font-bold text-amber-300 mt-0.5">SDLT (Student Digital Leadership Team)</h4>
+                        </div>
+                        <span id="card-reveal-badge" class="px-4 py-2 rounded-xl font-heading font-bold text-sm shadow bg-indigo-600 text-white">
+                            Option A Match
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-sm leading-relaxed text-indigo-100">
+                    <div class="bg-white/10 p-4 rounded-2xl backdrop-blur-sm space-y-1">
+                        <strong class="text-amber-300 block font-heading">My Leadership Strengths:</strong>
+                        <p id="card-strengths-text">You haven't selected any superpowers yet above!</p>
+                    </div>
+
+                    <div class="bg-white/10 p-4 rounded-2xl backdrop-blur-sm space-y-1">
+                        <strong class="text-amber-300 block font-heading">My Leadership Path & Group:</strong>
+                        <p id="card-match-text" class="text-lg font-bold text-white">Path Explorer Choice</p>
+                    </div>
+
+                    <div class="bg-white/10 p-4 rounded-2xl backdrop-blur-sm space-y-1">
+                        <strong class="text-amber-300 block font-heading">My Application Pitch Idea:</strong>
+                        <p id="card-pitch-text" class="italic text-indigo-50 font-serif">"I would like to join this leadership team because..."</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2 shadow">
+                        <i class="fa-solid fa-print"></i> Print Card
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Custom Toast Message Box -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-amber-400 flex items-center gap-3 transition-all duration-300 max-w-sm">
+        <span class="text-2xl">🎉</span>
+        <p id="toast-message" class="text-sm font-semibold"></p>
+    </div>
+
+    <script>
+        // State tracking
+        const state = {
+            superpowers: new Set(),
+            preferredGroup: 'Creative Fixers & Smart Tool Helpers',
+            q1: null,
+            q2: null
+        };
+
+        // Scroll helper
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Toggle superpowers
+        function toggleSuperpower(key, element) {
+            const badge = element.querySelector('.select-badge');
+            if (state.superpowers.has(key)) {
+                state.superpowers.delete(key);
+                element.classList.remove('border-indigo-500', 'bg-indigo-50/50', 'ring-2', 'ring-indigo-300');
+                element.classList.add('border-slate-200');
+                badge.classList.add('hidden');
+            } else {
+                state.superpowers.add(key);
+                element.classList.add('border-indigo-500', 'bg-indigo-50/50', 'ring-2', 'ring-indigo-300');
+                element.classList.remove('border-slate-200');
+                badge.classList.remove('hidden');
+            }
+            document.getElementById('selected-count').innerText = state.superpowers.size;
+        }
+
+        // Tab path switcher
+        function showPath(pathId) {
+            // Hide all paths
+            document.querySelectorAll('.path-content').forEach(el => el.classList.add('hidden'));
+            
+            // Reset tab styles
+            document.querySelectorAll('.path-tab').forEach(btn => {
+                btn.className = 'path-tab px-5 py-2.5 rounded-2xl font-heading font-bold text-sm transition flex items-center gap-2 bg-slate-200 text-slate-700 hover:bg-slate-300';
+            });
+
+            // Show target path
+            document.getElementById(pathId + '-content').classList.remove('hidden');
+
+            // Style active tab
+            const activeTab = document.getElementById('tab-' + pathId);
+            if (pathId === 'path1') {
+                activeTab.className = 'path-tab px-5 py-2.5 rounded-2xl font-heading font-bold text-sm transition flex items-center gap-2 bg-indigo-600 text-white shadow-md';
+                state.preferredGroup = 'Creative Fixers & Smart Tool Helpers';
+            } else if (pathId === 'path2') {
+                activeTab.className = 'path-tab px-5 py-2.5 rounded-2xl font-heading font-bold text-sm transition flex items-center gap-2 bg-emerald-600 text-white shadow-md';
+                state.preferredGroup = 'Space & Resource Guardians';
+            } else if (pathId === 'path3') {
+                activeTab.className = 'path-tab px-5 py-2.5 rounded-2xl font-heading font-bold text-sm transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow-md';
+                state.preferredGroup = 'School Voice & Inclusion Champions';
+            }
+        }
+
+        function selectPreferredGroup(name) {
+            state.preferredGroup = name;
+            showToast('Awesome choice! You selected "' + name + '" as your preferred path!');
+            scrollToSection('section-match');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Quiz Selection
+        function setAnswer(question, choice) {
+            state[question] = choice;
+
+            // Reset buttons in same question group
+            const buttons = document.querySelectorAll(`[id^="btn-${question}-"]`);
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-indigo-100', 'border-indigo-500', 'font-bold', 'bg-emerald-100', 'border-emerald-500', 'bg-amber-100', 'border-amber-500');
+                btn.classList.add('border-slate-200');
+            });
+
+            // Highlight selected button
+            const selectedBtn = document.getElementById(`btn-${question}-${choice}`);
+            if (choice === 'tech') {
+                selectedBtn.classList.add('bg-indigo-100', 'border-indigo-500', 'font-bold');
+            } else if (choice === 'nature') {
+                selectedBtn.classList.add('bg-emerald-100', 'border-emerald-500', 'font-bold');
+            } else if (choice === 'community') {
+                selectedBtn.classList.add('bg-amber-100', 'border-amber-500', 'font-bold');
+            }
+        }
+
+        // Generate Reflection Card
+        function generateReflectionCard() {
+            // Group mapping details
+            const groupInfoMap = {
+                path1: {
+                    descriptor: 'Creative Fixers & Smart Tool Helpers',
+                    officialName: 'SDLT',
+                    fullName: 'SDLT (Student Digital Leadership Team)',
+                    badgeClass: 'bg-indigo-600 text-white',
+                    badgeText: '💡 Option A Match'
+                },
+                path2: {
+                    descriptor: 'Space & Resource Guardians',
+                    officialName: 'Green Dragons',
+                    fullName: 'Green Dragons',
+                    badgeClass: 'bg-emerald-600 text-white',
+                    badgeText: '🌱 Option B Match'
+                },
+                path3: {
+                    descriptor: 'School Voice & Inclusion Champions',
+                    officialName: 'Student Council',
+                    fullName: 'Student Council',
+                    badgeClass: 'bg-amber-400 text-slate-950',
+                    badgeText: '🤝 Option C Match'
+                }
+            };
+
+            // Calculate quiz recommendation or match preferred selection
+            let selectedKey = 'path1';
+
+            if (state.q1 === 'tech' && state.q2 === 'tech') {
+                selectedKey = 'path1';
+            } else if (state.q1 === 'nature' && state.q2 === 'nature') {
+                selectedKey = 'path2';
+            } else if (state.q1 === 'community' && state.q2 === 'community') {
+                selectedKey = 'path3';
+            } else {
+                // Infer from preferred group selection in Step 2
+                if (state.preferredGroup.includes('Space')) {
+                    selectedKey = 'path2';
+                } else if (state.preferredGroup.includes('Voice')) {
+                    selectedKey = 'path3';
+                } else {
+                    selectedKey = 'path1';
+                }
+            }
+
+            const activeGroup = groupInfoMap[selectedKey];
+
+            // Power list text
+            const powersMap = {
+                caring: '💖 Caring & Empathetic',
+                integrity: '🛡️ Integrity',
+                resilience: '🌱 Resilience',
+                listening: '👂 Active Listening',
+                initiative: '🚀 Taking Initiative',
+                voice: '📢 Using Student Voice'
+            };
+
+            let powersList = [];
+            state.superpowers.forEach(key => powersList.push(powersMap[key]));
+            
+            const strengthsText = powersList.length > 0 
+                ? powersList.join(' • ') 
+                : 'Caring, Active Listening, and Taking Initiative!';
+
+            // Pitch Sentence Template featuring the newly revealed group name
+            const pitchText = `"I want to join the ${activeGroup.officialName} team (${activeGroup.descriptor}). I show ${powersList.length > 0 ? powersList[0].replace(/[^\w\s&]/gi, '').trim() : 'leadership superpowers'} when I help my classmates and care for our school. I am excited to use my voice and collaborate with others to make a positive impact every day!"`;
+
+            // Update DOM with official reveal information
+            document.getElementById('card-heading-name').innerText = `My Leadership Reflection Card`;
+            document.getElementById('card-official-reveal').innerText = activeGroup.fullName;
+            
+            const badgeEl = document.getElementById('card-reveal-badge');
+            badgeEl.className = `px-4 py-2 rounded-xl font-heading font-bold text-sm shadow ${activeGroup.badgeClass}`;
+            badgeEl.innerText = activeGroup.badgeText;
+
+            document.getElementById('card-strengths-text').innerText = strengthsText;
+            document.getElementById('card-match-text').innerText = `${activeGroup.descriptor} → ${activeGroup.fullName}`;
+            document.getElementById('card-pitch-text').innerText = pitchText;
+
+            // Show card & scroll
+            const card = document.getElementById('reflection-card');
+            card.classList.remove('hidden');
+            card.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
